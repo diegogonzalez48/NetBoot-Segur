@@ -40,7 +40,7 @@ Moltes UEFI deixen **escriure l'adreça a mà** al menú (*Boot → HTTP Boot Co
 
 Amb HTTP, un veí de xarxa pot respondre en lloc teu. Amb HTTPS, l'equip ha de tenir a dins **el certificat de la teva CA**:
 
-1. Una CA pròpia i un certificat per a `boot01` amb el nom **i l'adreça IP** al `subjectAltName`. (La CA del curs C037 serveix.)
+1. Una CA pròpia i un certificat per a `boot01` amb el nom **i l'adreça IP** al `subjectAltName`. Amb claus **RSA de 3072 bits o més**.
 2. Importar la CA a la UEFI: *Secure Boot / TLS Auth Configuration → Server CA Configuration → Enroll Cert*. **A cada equip.**
 3. Canviar `http://` per `https://` al DHCP.
 
@@ -50,6 +50,16 @@ Ho vam provar amb la mateixa màquina i el mateix servidor:
 | --- | --- |
 | No | No arrenca: rebutja el servidor |
 | Sí | Baixa i executa el carregador |
+
+!!! warning "RSA de 2048 ja no serveix a tot arreu"
+    Amb la UEFI virtual d'Ubuntu 24.04, un certificat RSA de 2048 bits funcionava. Amb la d'Ubuntu 26.04 (OVMF 2025.11), **el mateix certificat** es rebutja, i el missatge no diu per què:
+
+    ```text
+    Error: Could not retrieve NBP file size from HTTP server.
+    Error: Unexpected network error.
+    ```
+
+    Només canviant la clau de la CA i la del servidor a 3072 bits, arrenca amb totes dues. Si fas servir la CA de C037, comprova'n la mida: `openssl x509 -in ca.crt -noout -text | grep Public-Key`.
 
 !!! note "Fins on arriba"
     HTTPS protegeix **la baixada que fa la UEFI**. Si després iPXE demana el menú i el nucli per `http://`, aquella part torna a anar sense protecció. O tot per HTTPS, o tot en un sol fitxer signat.

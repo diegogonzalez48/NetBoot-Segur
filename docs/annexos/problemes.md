@@ -23,6 +23,7 @@ Ha trobat l'arrel? ─no─► xarxa a l'initrd, controladors, RAM
 | Baixa `undionly.kpxe` sense parar ✱ | Falta l'etiqueta d'iPXE | [L4](../l04-ipxe.md) |
 | `Nothing to boot` amb ProxyDHCP ✱ | iPXE antic i falta l'adreça del servidor | [L2](../l02-conviure.md) |
 | HTTP Boot espera i no diu res | No tornes `HTTPClient` a l'opció 60 | [L5](../l05-http.md) |
+| HTTPS Boot: `Could not retrieve NBP file size` ✱ | La UEFI no té la CA, o el certificat és RSA de 2048 | CA importada i claus de 3072 bits ([L5](../l05-http.md)) |
 | `Verification failed: Security Policy Violation` i **continua** ✱ | Normal: iPXE no coneix el nucli, el shim sí | Res |
 | El mateix missatge i **s'atura** | Falta l'ordre `shim`, o és el d'una altra distribució | [L6](../l06-secure-boot.md) |
 | Un equip nou no accepta cap shim | Només té certificats del 2023 | Mira les signatures amb `sbverify --list` |

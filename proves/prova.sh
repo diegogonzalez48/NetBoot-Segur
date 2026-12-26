@@ -43,8 +43,9 @@ chmod -R a+rX "$B"
 menu_ram() { sed 's/--default disc --timeout 15000/--default ram --timeout 1000/' "$E/menus/menu.ipxe" > "$B/www/menu.ipxe"; }
 menu_ram
 [ -e "$R/tls.crt" ] || ( cd "$R" || exit 1
-  openssl req -x509 -newkey rsa:2048 -nodes -days 800 -subj /CN=CA-prova -keyout ca.key -out ca.crt
-  openssl req -newkey rsa:2048 -nodes -subj /CN=boot01.empresa.lab -keyout tls.key -out tls.csr
+  # 3072 bits: la UEFI d'Ubuntu 26.04 (OVMF 2025.11) rebutja els certificats amb RSA de 2048
+  openssl req -x509 -newkey rsa:3072 -nodes -days 800 -subj /CN=CA-prova -keyout ca.key -out ca.crt
+  openssl req -newkey rsa:3072 -nodes -subj /CN=boot01.empresa.lab -keyout tls.key -out tls.csr
   printf 'subjectAltName=DNS:boot01.empresa.lab,IP:10.20.0.20\nbasicConstraints=CA:FALSE\n' > ext
   openssl x509 -req -in tls.csr -CA ca.crt -CAkey ca.key -CAcreateserial -days 300 -extfile ext -out tls.crt
   cert-to-efi-sig-list ca.crt ca.esl ) >/dev/null 2>&1
@@ -85,7 +86,8 @@ carpeta()   { dhcp "$D" '/^dhcp-no-override/d'; arrenca uefi carpeta 60 'start_i
 bucle()     { dhcp "$D" 's/tag:!ipxe,//;/^dhcp-boot=tag:ipxe/d'; arrenca bios bucle 45 'NO-HI-SERA'
   [ "$(grep -ac 'undionly.kpxe\.\.\. ok' "$R/bucle.txt")" -ge 3 ]; }
 kea()       { local m; dhcp "$D" '/^dhcp-/d'; mkdir -p /run/kea /var/lib/kea /run/lock/kea
-  # Es passa per l'entrada estàndard: AppArmor no deixa que Kea llegeixi fora de /etc/kea.
+  # AppArmor: Kea només llegeix /etc/kea i, encara que sigui root, només escriu en carpetes seves.
+  chown root /run/kea /var/lib/kea /run/lock/kea
   mkdir -p /etc/kea; cp "$E/servidor/kea-dhcp4.conf" /etc/kea/prova-netboot.conf; chmod 644 /etc/kea/prova-netboot.conf
   $S kea-dhcp4 -c /etc/kea/prova-netboot.conf > "$R/kea.log" 2>&1 & echo $! > "$R/kea.pid"; sleep 3
   for m in bios uefi-segur http-segur; do arrenca $m "kea-$m" 90 "$NUCLI" || { tail -3 "$R/kea.log"; return 1; }; done; atura kea; }

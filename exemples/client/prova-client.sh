@@ -4,7 +4,7 @@
 # VARS_SEGUR=fitxer.fd fa servir unes claus de Secure Boot diferents de les de Microsoft.
 set -euo pipefail
 MODE=${1:?bios, uefi, uefi-segur, http o http-segur}; PONT=${2:-br0}; MEM=${MEM:-2048}
-OVMF=/usr/share/OVMF
+OVMF=${OVMF:-/usr/share/OVMF}
 VARS=$(mktemp); TAP=t$$
 trap 'ip link del "$TAP" 2>/dev/null || true; rm -f "$VARS"' EXIT
 ip tuntap add "$TAP" mode tap; ip link set "$TAP" master "$PONT" up
