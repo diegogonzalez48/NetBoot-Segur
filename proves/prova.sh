@@ -86,10 +86,12 @@ carpeta()   { dhcp "$D" '/^dhcp-no-override/d'; arrenca uefi carpeta 60 'start_i
 bucle()     { dhcp "$D" 's/tag:!ipxe,//;/^dhcp-boot=tag:ipxe/d'; arrenca bios bucle 45 'NO-HI-SERA'
   [ "$(grep -ac 'undionly.kpxe\.\.\. ok' "$R/bucle.txt")" -ge 3 ]; }
 kea()       { local m; dhcp "$D" '/^dhcp-/d'; mkdir -p /run/kea /var/lib/kea /run/lock/kea
-  # AppArmor: Kea només llegeix /etc/kea i, encara que sigui root, només escriu en carpetes seves.
-  chown root /run/kea /var/lib/kea /run/lock/kea
-  mkdir -p /etc/kea; cp "$E/servidor/kea-dhcp4.conf" /etc/kea/prova-netboot.conf; chmod 644 /etc/kea/prova-netboot.conf
-  $S kea-dhcp4 -c /etc/kea/prova-netboot.conf > "$R/kea.log" 2>&1 & echo $! > "$R/kea.pid"; sleep 3
+  # Com ho fa el servei: usuari _kea, només els permisos de xarxa, i els noms de fitxer que deixa AppArmor.
+  [ -e /etc/kea/kea-dhcp4.conf.abans ] || cp /etc/kea/kea-dhcp4.conf /etc/kea/kea-dhcp4.conf.abans
+  install -m 644 "$E/servidor/kea-dhcp4.conf" /etc/kea/kea-dhcp4.conf; chown -R _kea: /run/kea /var/lib/kea /run/lock/kea
+  $S setpriv --reuid _kea --regid _kea --clear-groups --inh-caps +net_bind_service,+net_raw \
+    --ambient-caps +net_bind_service,+net_raw env KEA_LOCKFILE_DIR=/run/lock/kea \
+    kea-dhcp4 -c /etc/kea/kea-dhcp4.conf > "$R/kea.log" 2>&1 & echo $! > "$R/kea.pid"; sleep 3
   for m in bios uefi-segur http-segur; do arrenca $m "kea-$m" 90 "$NUCLI" || { tail -3 "$R/kea.log"; return 1; }; done; atura kea; }
 proxy()     { local m r=0; dhcp "$E/servidor/dnsmasq-proxy.conf"
   printf 'port=0\ninterface=eth0\nbind-interfaces\ndhcp-range=10.20.0.100,10.20.0.199,1h\n' > "$R/router.conf"
