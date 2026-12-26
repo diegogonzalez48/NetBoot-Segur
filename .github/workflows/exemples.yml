@@ -1,0 +1,29 @@
+name: Proves del laboratori
+
+on:
+  push:
+    branches: [main]
+    paths: ["exemples/**", "proves/**", ".github/workflows/exemples.yml"]
+  pull_request:
+    paths: ["exemples/**", "proves/**", ".github/workflows/exemples.yml"]
+  schedule:
+    # El dia 1 de cada mes: si un paquet nou d'Ubuntu trenca res, es veu aquí.
+    - cron: "23 5 1 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  laboratori:
+    name: Arrencada BIOS i UEFI a Ubuntu 26.04
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Sense KVM també funciona, però cada arrencada triga més d'un minut.
+      - run: sudo chmod 666 /dev/kvm || true
+      - run: sudo proves/prova.sh --sí

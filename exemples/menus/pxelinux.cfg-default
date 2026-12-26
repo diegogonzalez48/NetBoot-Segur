@@ -1,0 +1,11 @@
+# PXELINUX (només BIOS). Es desa com a bios/pxelinux.cfg/default
+DEFAULT ubuntu
+PROMPT 0
+TIMEOUT 100
+LABEL ubuntu
+  MENU LABEL Ubuntu, tot a la RAM
+  KERNEL http://10.20.0.20/ubuntu/vmlinuz
+  INITRD http://10.20.0.20/ubuntu/initrd.img
+  APPEND ip=dhcp root=live:http://10.20.0.20/ubuntu/arrel.squashfs rd.overlay=1 console=tty0 console=ttyS0,115200
+LABEL disc
+  LOCALBOOT 0

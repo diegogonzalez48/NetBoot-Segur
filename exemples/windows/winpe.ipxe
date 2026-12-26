@@ -1,0 +1,8 @@
+#!ipxe
+# WinPE per HTTP amb wimboot (signat: val per a BIOS i per a UEFI amb Secure Boot). NO PROVAT en aquest curs.
+set base http://10.20.0.20/winpe
+kernel http://10.20.0.20/wimboot || shell
+initrd --name BCD      ${base}/BCD || shell
+initrd --name boot.sdi ${base}/boot.sdi || shell
+initrd --name boot.wim ${base}/boot.wim || shell
+boot || shell

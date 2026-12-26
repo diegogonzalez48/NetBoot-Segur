@@ -1,0 +1,7 @@
+#!ipxe
+# La mateixa imatge comprimida, però sense baixar-la: es llegeix per NFS a mesura que cal.
+set base http://10.20.0.20
+kernel ${base}/ubuntu/vmlinuz initrd=initrd.img ip=dhcp root=live:nfs://10.20.0.20/srv/netboot/www/ubuntu/arrel.squashfs rd.overlay=1 console=tty0 console=ttyS0,115200
+initrd --name initrd.img ${base}/ubuntu/initrd.img
+iseq ${platform} efi && shim ${base}/ubuntu/shimx64.efi ||
+boot || shell

@@ -1,0 +1,23 @@
+#!ipxe
+# Entrades per afegir a menu.ipxe. Cap no és l'opció per defecte, i totes demanen confirmació.
+set base http://10.20.0.20
+
+:ubuntu
+prompt --key s --timeout 10000 INSTAL.LAR Ubuntu pot esborrar el disc. Prem s per continuar || goto inici
+kernel ${base}/ubuntu-iso/vmlinuz initrd=initrd ip=dhcp url=${base}/ubuntu-iso/ubuntu-26.04-live-server-amd64.iso autoinstall ds=nocloud;s=${base}/autoinstall/ || goto error
+initrd --name initrd ${base}/ubuntu-iso/initrd || goto error
+iseq ${platform} efi && shim ${base}/ubuntu/shimx64.efi ||
+boot || goto error
+
+:alma
+prompt --key s --timeout 10000 INSTAL.LAR AlmaLinux pot esborrar el disc. Prem s per continuar || goto inici
+kernel ${base}/alma10/images/pxeboot/vmlinuz initrd=initrd.img ip=dhcp inst.repo=${base}/alma10 inst.ks=${base}/alma10.ks || goto error
+initrd --name initrd.img ${base}/alma10/images/pxeboot/initrd.img || goto error
+iseq ${platform} efi && shim ${base}/alma10/EFI/BOOT/BOOTX64.EFI ||
+boot || goto error
+
+:debian
+prompt --key s --timeout 10000 INSTAL.LAR Debian pot esborrar el disc. Prem s per continuar || goto inici
+kernel ${base}/debian13/linux initrd=initrd.gz ip=dhcp auto=true priority=critical url=${base}/debian13/preseed.cfg || goto error
+initrd --name initrd.gz ${base}/debian13/initrd.gz || goto error
+boot || goto error

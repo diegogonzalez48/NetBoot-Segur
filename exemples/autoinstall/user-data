@@ -1,0 +1,23 @@
+#cloud-config
+# Instal·lació automàtica d'Ubuntu Server 26.04. Aquest fitxer el pot llegir TOTHOM qui sigui a la xarxa.
+autoinstall:
+  version: 1
+  # El disc es pregunta sempre. Treu aquesta línia només en una xarxa on cap equip tingui res a perdre.
+  interactive-sections: [storage]
+  locale: ca_ES.UTF-8
+  keyboard: {layout: es, variant: cat}
+  ssh:
+    install-server: true
+    allow-pw: false
+  packages: [unattended-upgrades]
+  user-data:
+    hostname: aula
+    timezone: Europe/Madrid
+    users:
+      - name: admin-aula
+        groups: [sudo]
+        shell: /bin/bash
+        lock_passwd: true
+        # Una clau pública sí que es pot publicar. Una contrasenya, ni xifrada.
+        ssh_authorized_keys: ["ssh-ed25519 AAAA...POSA-HI-LA-TEVA admin@boot01"]
+        sudo: "ALL=(ALL) NOPASSWD:ALL"

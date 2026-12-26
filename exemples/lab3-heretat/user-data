@@ -1,0 +1,8 @@
+#cloud-config
+# LAB 3: MAL FET a propòsit. La contrasenya és inventada.
+autoinstall:
+  version: 1
+  identity: {hostname: pc-aula2, username: professor, password: "$6$aula2$UnHashInventatPerAlLaboratori"}
+  storage: {layout: {name: direct}}
+  late-commands:
+    - "echo 'domini=empresa.lab usuari=administrador clau=Aula2-2023!' > /target/root/uneix.txt"

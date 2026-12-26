@@ -1,0 +1,4 @@
+- Els portàtils nous no arrencaven: he tret Secure Boot a la BIOS de tots. Ara va perfecte.
+- iPXE: el baixo de boot.ipxe.org quan me'n recordo, sempre l'última versió.
+- A vegades un equip de l'aula 3 es queda sense internet. Reiniciar i ja està.
+- El tauler de l'aula 1 es va reinstal·lar sol al setembre?? Mirar-ho un dia.

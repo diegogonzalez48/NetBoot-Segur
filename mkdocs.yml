@@ -1,0 +1,88 @@
+site_name: Arrencada per xarxa segura
+site_description: "PXE, iPXE, HTTP Boot, Secure Boot, tot a la RAM, NFS, iSCSI i UKI signada, amb BIOS i UEFI"
+site_author: Diego González
+site_url: https://diegogonzalez48.github.io/NetBoot-Segur/
+repo_url: https://github.com/diegogonzalez48/NetBoot-Segur
+repo_name: NetBoot-Segur
+edit_uri: edit/main/docs/
+docs_dir: docs
+theme:
+  name: material
+  language: ca
+  # Fonts del sistema: el navegador no contacta amb Google Fonts.
+  font: false
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Mode fosc
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Mode clar
+nav:
+  - Inici: index.md
+  - "1 · Entendre-ho":
+      - "L0 · El mapa": l00-mapa.md
+      - "L1 · DHCP i TFTP": l01-dhcp-tftp.md
+      - "L2 · Conviure amb un altre DHCP": l02-conviure.md
+  - "2 · Els carregadors":
+      - "L3 · Els clàssics": l03-classics.md
+      - "L4 · iPXE": l04-ipxe.md
+      - "L5 · HTTP Boot": l05-http.md
+      - "L6 · Secure Boot": l06-secure-boot.md
+  - "3 · On viu el sistema":
+      - "L7 · Tot a la RAM": l07-ram.md
+      - "L8 · Discos remots": l08-remot.md
+      - "L9 · Un sol fitxer signat": l09-uki.md
+  - "4 · Fer-ho servir":
+      - "L10 · Instal·lar per xarxa": l10-installar.md
+      - "L11 · Plataformes i casos especials": l11-plataformes.md
+      - "L12 · Defensar-ho": l12-defensa.md
+  - "5 · Laboratoris":
+      - "Lab 1 · La primera arrencada": labs/lab1-primera.md
+      - "Lab 2 · L'intrús": labs/lab2-intrus.md
+      - "Lab 3 · El servidor heretat": labs/lab3-heretat.md
+      - "Lab 4 · L'aula sense discos": labs/lab4-aula.md
+  - Annexos:
+      - "A · Full de referència": annexos/xuleta.md
+      - "B · Resolució de problemes": annexos/problemes.md
+      - "C · Ús als mòduls": annexos/moduls.md
+  - Bibliografia oficial: bibliografia.md
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - def_list
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  # Inclou els fitxers de exemples/ dins les pàgines: el que es llegeix és el que s'ha executat.
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true

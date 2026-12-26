@@ -1,0 +1,34 @@
+#!ipxe
+# Un sol menú per a BIOS, UEFI, Secure Boot i arrencada HTTP.
+set base http://10.20.0.20
+iseq ${platform} efi && set mode UEFI || set mode BIOS
+
+:inici
+menu Aula ${mode} ${net0/mac} ${net0/ip}
+item --gap -- Sistemes
+item ram     Ubuntu, tot a la RAM
+item disc    Arrencar del disc local
+item --gap -- Eines
+item consola Consola d'iPXE
+choose --default disc --timeout 15000 opcio && goto ${opcio} || goto disc
+
+:ram
+kernel ${base}/ubuntu/vmlinuz initrd=initrd.img ip=dhcp root=live:${base}/ubuntu/arrel.squashfs rd.overlay=1 console=tty0 console=ttyS0,115200 || goto error
+initrd --name initrd.img ${base}/ubuntu/initrd.img || goto error
+# Amb Secure Boot, el shim d'Ubuntu és qui dona per bo el nucli d'Ubuntu. Sense, no fa res.
+iseq ${platform} efi && shim ${base}/ubuntu/shimx64.efi ||
+boot || goto error
+
+:disc
+# BIOS: el primer disc. UEFI: es torna el control al microprogramari, que segueix el seu ordre.
+iseq ${platform} pcbios && sanboot --no-describe --drive 0x80 ||
+exit
+
+:consola
+shell
+goto inici
+
+:error
+echo Error ${errno}: ${errno:hexhex} - https://ipxe.org/${errno}
+prompt --timeout 10000 Prem una tecla per tornar al menu ||
+goto inici

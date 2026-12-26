@@ -1,0 +1,12 @@
+#!ipxe
+# LAB 3: MAL FET a propòsit.
+menu Aula 2
+item instala  Instal.la Ubuntu (automatic)
+item disc     Disc dur
+choose --default instala --timeout 5000 op && goto ${op}
+:instala
+kernel http://192.168.150.10/ubuntu/vmlinuz initrd=initrd ip=dhcp url=http://192.168.150.10/ubuntu.iso autoinstall ds=nocloud;s=http://192.168.150.10/auto/
+initrd http://192.168.150.10/ubuntu/initrd
+boot
+:disc
+exit
