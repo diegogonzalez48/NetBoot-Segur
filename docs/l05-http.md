@@ -59,7 +59,15 @@ Ho vam provar amb la mateixa màquina i el mateix servidor:
     Error: Unexpected network error.
     ```
 
-    Només canviant la clau de la CA i la del servidor a 3072 bits, arrenca amb totes dues. Si fas servir la CA de C037, comprova'n la mida: `openssl x509 -in ca.crt -noout -text | grep Public-Key`.
+    Només canviant la clau de la CA i la del servidor a 3072 bits, arrenca amb totes dues.
+
+    | Clau de la CA i del servidor | UEFI d'Ubuntu 24.04 | UEFI d'Ubuntu 26.04 |
+    | --- | --- | --- |
+    | RSA 2048 | ✔ | ✘ |
+    | **RSA 3072** | ✔ | ✔ |
+    | Corba el·líptica P-256 (la que fa `step-ca` a C037) | ✘ | ✔ |
+
+    Per a un ordinador de veritat, prova-ho: depèn de l'any del microprogramari. RSA 3072 és la tria més segura.
 
 !!! note "Fins on arriba"
     HTTPS protegeix **la baixada que fa la UEFI**. Si després iPXE demana el menú i el nucli per `http://`, aquella part torna a anar sense protecció. O tot per HTTPS, o tot en un sol fitxer signat.
