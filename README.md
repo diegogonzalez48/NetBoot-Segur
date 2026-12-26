@@ -48,7 +48,7 @@ Es genera amb [Zensical](https://zensical.org/) i es publica a GitHub Pages amb 
 | --- | --- | --- |
 | iPXE | 2.0.0 | `exemples/servidor/fitxers.sh`: versió i empremta, **a mà** |
 | Shim d'iPXE | 16.1 | El mateix fitxer, **a mà** |
-| Zensical | 0.1.5 (beta, MIT) | Dependabot |
+| Zensical | 0.1.8 (beta, MIT) | Dependabot |
 
 - `exemples.yml`: tota la prova, quan canvien els guions i l'1 de cada mes. `auditoria.yml`: `pip-audit`, ShellCheck i enllaços. Dependabot, cada dilluns.
 
