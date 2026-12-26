@@ -34,10 +34,10 @@ sudo proves/prova.sh --sí              # totes; Ubuntu d'un sol ús, 6 GB de RA
 sudo proves/prova.sh --sí uefi uki     # només aquestes
 ```
 
-**Provat el 26/12/2026** amb clients virtuals de QEMU (BIOS SeaBIOS i UEFI OVMF), un servidor Ubuntu 24.04 (dnsmasq 2.91, Kea 2.4) i un client Ubuntu 26.04: les 14 proves. BIOS amb iPXE i PXELINUX; UEFI amb Secure Boot amb iPXE i
+**Provat el 26/12/2026** amb clients virtuals de QEMU (BIOS SeaBIOS i UEFI OVMF), servidor i client Ubuntu 26.04, a GitHub Actions: les 14 proves. En local, també amb el servidor a Ubuntu 24.04. BIOS amb iPXE i PXELINUX; UEFI amb Secure Boot amb iPXE i
 GRUB signats; HTTP i HTTPS Boot; ProxyDHCP; Kea; client viu sense servidor; iSCSI amb BIOS i UEFI; `initrd` manipulat que arrenca amb Secure Boot; UKI signada, alterada i amb altres claus. A mà, a més: imatge per NFS (amb NFS-Ganesha) i la taula de memòria.
 
-**No provat:** cap ordinador de veritat; l'instal·lador `installa.sh` sencer (les peces sí); el servidor sobre Ubuntu 26.04, que és el que farà el workflow `exemples.yml` el primer cop que s'executi; el servidor NFS del nucli; Proxmox i VirtualBox; les instal·lacions d'Ubuntu,
+**No provat:** cap ordinador de veritat; l'instal·lador `installa.sh` sencer (les peces sí); el servidor NFS del nucli; Proxmox i VirtualBox; les instal·lacions d'Ubuntu,
 Debian, AlmaLinux i Windows de la L10; ARM, IPv6, Wi-Fi, multidifusió, FOG i LTSP; importar la clau a la UEFI d'un equip real; el relay de Cisco, i els labs amb alumnat.
 
 ## Web i manteniment
