@@ -5,9 +5,7 @@
 
 ## La cadena, i el bucle infinit
 
-```text
-PXE de l'equip ──TFTP──► iPXE ──torna a demanar DHCP──► ??? 
-```
+[![Si el DHCP respon sempre el mateix, iPXE es torna a baixar; si el reconeix, li dona un guió](assets/images/bucle-ipxe.svg){ width="800" loading=lazy }](assets/images/bucle-ipxe.svg)
 
 Quan iPXE demana DHCP, si el servidor respon el mateix que abans, iPXE **es baixa a si mateix**. Al laboratori, sense la condició, es tornava a baixar cada sis segons, sense fi:
 
