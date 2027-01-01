@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Quatre preguntes, i a cada una es pot triar</title>
+<desc id="d">Qui em guia: DHCP, ProxyDHCP o HTTP Boot. Quin carregador: PXELINUX, GRUB, iPXE o cap si hi ha una UKI. D&#x27;on surt el nucli: TFTP o HTTP. On viu el sistema: RAM, NFS, iSCSI o el disc local.</desc>
+<defs><marker id="f17313a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17313a"/></marker></defs>
+<rect x="1" y="1" width="798" height="418" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Quatre preguntes, i a cada una es pot triar</text>
+<rect x="28" y="62" width="174" height="262" rx="10" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.8"/>
+<circle cx="115" cy="84" r="13" fill="#0b57a4"/>
+<text x="115" y="89" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<text x="115" y="120" font-size="15" fill="#0b57a4" text-anchor="middle" font-weight="700">Qui em guia?</text>
+<text x="115" y="139" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">el microprogramari</text>
+<rect x="40" y="154" width="150" height="32" rx="6" fill="#0b57a4" stroke="#0b57a4" stroke-width="1.5"/>
+<text x="115" y="175" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700">DHCP complet</text>
+<rect x="40" y="194" width="150" height="32" rx="6" fill="#ffffff" stroke="#0b57a4" stroke-width="1.5"/>
+<text x="115" y="215" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">ProxyDHCP</text>
+<rect x="40" y="234" width="150" height="32" rx="6" fill="#ffffff" stroke="#0b57a4" stroke-width="1.5"/>
+<text x="115" y="255" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">HTTP Boot</text>
+<polyline points="203,92 217,92" fill="none" stroke="#17313a" stroke-width="3" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="218" y="62" width="174" height="262" rx="10" fill="#f0e8f8" stroke="#6a3d9a" stroke-width="1.8"/>
+<circle cx="305" cy="84" r="13" fill="#6a3d9a"/>
+<text x="305" y="89" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">2</text>
+<text x="305" y="120" font-size="15" fill="#6a3d9a" text-anchor="middle" font-weight="700">Quin carregador?</text>
+<text x="305" y="139" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">el primer fitxer (NBP)</text>
+<rect x="230" y="154" width="150" height="32" rx="6" fill="#ffffff" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="305" y="175" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">PXELINUX</text>
+<rect x="230" y="194" width="150" height="32" rx="6" fill="#ffffff" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="305" y="215" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">GRUB signat</text>
+<rect x="230" y="234" width="150" height="32" rx="6" fill="#6a3d9a" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="305" y="255" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700">iPXE</text>
+<rect x="230" y="274" width="150" height="32" rx="6" fill="#ffffff" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="305" y="295" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">cap: UKI</text>
+<polyline points="393,92 407,92" fill="none" stroke="#17313a" stroke-width="3" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="408" y="62" width="174" height="262" rx="10" fill="#fdeedd" stroke="#a34700" stroke-width="1.8"/>
+<circle cx="495" cy="84" r="13" fill="#a34700"/>
+<text x="495" y="89" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">3</text>
+<text x="495" y="120" font-size="15" fill="#a34700" text-anchor="middle" font-weight="700">D&#x27;on surt el nucli?</text>
+<text x="495" y="139" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">nucli i initrd</text>
+<rect x="420" y="154" width="150" height="32" rx="6" fill="#ffffff" stroke="#a34700" stroke-width="1.5"/>
+<text x="495" y="175" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">TFTP</text>
+<rect x="420" y="194" width="150" height="32" rx="6" fill="#a34700" stroke="#a34700" stroke-width="1.5"/>
+<text x="495" y="215" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700">HTTP o HTTPS</text>
+<polyline points="583,92 597,92" fill="none" stroke="#17313a" stroke-width="3" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="598" y="62" width="174" height="262" rx="10" fill="#e0f2f0" stroke="#00695c" stroke-width="1.8"/>
+<circle cx="685" cy="84" r="13" fill="#00695c"/>
+<text x="685" y="89" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">4</text>
+<text x="685" y="120" font-size="15" fill="#00695c" text-anchor="middle" font-weight="700">On viu el sistema?</text>
+<text x="685" y="139" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">l&#x27;arrel ( / )</text>
+<rect x="610" y="154" width="150" height="32" rx="6" fill="#00695c" stroke="#00695c" stroke-width="1.5"/>
+<text x="685" y="175" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700">tot a la RAM</text>
+<rect x="610" y="194" width="150" height="32" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.5"/>
+<text x="685" y="215" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">NFS</text>
+<rect x="610" y="234" width="150" height="32" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.5"/>
+<text x="685" y="255" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">iSCSI o NBD</text>
+<rect x="610" y="274" width="150" height="32" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.5"/>
+<text x="685" y="295" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">disc local</text>
+<rect x="28" y="340" width="744" height="62" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="364" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">En fosc, una combinació que funciona amb equips nous. Les altres també valen: depèn de la teva xarxa.</text>
+<text x="44" y="386" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Els passos 1 i 2 depenen de BIOS o UEFI. Els 3 i 4, gairebé gens.</text>
+</svg>

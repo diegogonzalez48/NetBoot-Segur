@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Cada baula comprova la següent, fins que deixa de fer-ho</title>
+<desc id="d">UEFI confia en Microsoft i comprova el shim d&#x27;iPXE, aquest comprova iPXE i, amb el shim d&#x27;Ubuntu, es comprova el nucli signat per Canonical. L&#x27;initrd, la línia d&#x27;ordres i la imatge del sistema no els comprova ningú.</desc>
+<defs><marker id="f17313a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17313a"/></marker></defs>
+<rect x="1" y="1" width="798" height="428" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Cada baula comprova la següent, fins que deixa de fer-ho</text>
+<rect x="28.0" y="77.0" width="160.5" height="70" rx="9" fill="#f1f5f6" stroke="#48606a" stroke-width="1.8"/>
+<text x="108.25" y="108.25" font-size="15" fill="#48606a" text-anchor="middle" font-weight="700">UEFI</text>
+<text x="108.25" y="127.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">claus de Microsoft</text>
+<rect x="222.5" y="77.0" width="160.5" height="70" rx="9" fill="#e0f2f0" stroke="#00695c" stroke-width="1.8"/>
+<text x="302.75" y="108.25" font-size="15" fill="#00695c" text-anchor="middle" font-weight="700">snponly-shim.efi</text>
+<text x="302.75" y="127.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">signat: Microsoft</text>
+<polyline points="190.5,112 220.5,112" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="417.0" y="77.0" width="160.5" height="70" rx="9" fill="#e0f2f0" stroke="#00695c" stroke-width="1.8"/>
+<text x="497.25" y="108.25" font-size="15" fill="#00695c" text-anchor="middle" font-weight="700">snponly.efi</text>
+<text x="497.25" y="127.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">signat: iPXE</text>
+<polyline points="385.0,112 415.0,112" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="611.5" y="77.0" width="160.5" height="70" rx="9" fill="#e0f2f0" stroke="#00695c" stroke-width="1.8"/>
+<text x="691.75" y="108.25" font-size="15" fill="#00695c" text-anchor="middle" font-weight="700">vmlinuz</text>
+<text x="691.75" y="127.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">signat: Canonical</text>
+<polyline points="579.5,112 609.5,112" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<text x="686" y="166" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">amb el shim d&#x27;Ubuntu</text>
+<circle cx="686" cy="190" r="13" fill="#00695c"/><path d="M680 190l4 5l8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+<text x="60" y="190" font-size="15" fill="#00695c" text-anchor="start" font-weight="700">Comprovat fins aquí</text>
+<polyline points="212,185 664,185" fill="none" stroke="#00695c" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<rect x="28" y="214" width="744" height="106" rx="12" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.6"/>
+<text x="42" y="237" font-size="15" fill="#b3261e" text-anchor="start" font-weight="700">No ho comprova ningú</text>
+<rect x="46" y="246" width="216" height="58" rx="8" fill="#ffffff" stroke="#b3261e" stroke-width="1.7" stroke-dasharray="6 4"/>
+<text x="154" y="271" font-size="15" fill="#b3261e" text-anchor="middle" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">initrd.img</text>
+<text x="154" y="291" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">el primer sistema</text>
+<rect x="292" y="246" width="216" height="58" rx="8" fill="#ffffff" stroke="#b3261e" stroke-width="1.7" stroke-dasharray="6 4"/>
+<text x="400" y="271" font-size="15" fill="#b3261e" text-anchor="middle" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">línia d&#x27;ordres</text>
+<text x="400" y="291" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">què s&#x27;ha de muntar</text>
+<rect x="538" y="246" width="216" height="58" rx="8" fill="#ffffff" stroke="#b3261e" stroke-width="1.7" stroke-dasharray="6 4"/>
+<text x="646" y="271" font-size="15" fill="#b3261e" text-anchor="middle" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">arrel.squashfs</text>
+<text x="646" y="291" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">tot el sistema</text>
+<rect x="28" y="336" width="744" height="84" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="360" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Secure Boot actiu no vol dir «tot verificat»: qui canviï la imatge al servidor, entra a tots els equips.</text>
+<text x="44" y="382" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Dues sortides: una UKI signada, que ho ajunta tot en un fitxer, o comprovar la signatura abans de muntar.</text>
+<text x="44" y="404" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">I HTTPS, perquè ningú no la canviï pel camí.</text>
+</svg>

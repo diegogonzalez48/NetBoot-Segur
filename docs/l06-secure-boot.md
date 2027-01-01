@@ -5,16 +5,19 @@
 
 ## La cadena, baula a baula
 
-```text
-UEFI (claus de Microsoft)
- └─► snponly-shim.efi      signat per Microsoft          confia en la clau d'iPXE
-      └─► snponly.efi      signat per iPXE
-           ├─► shimx64.efi (Ubuntu)   signat per Microsoft   confia en la clau de Canonical
-           └─► vmlinuz                signat per Canonical   ✔
-                initrd.img            ✘ NINGÚ no el comprova
-                línia d'ordres        ✘ NINGÚ no la comprova
-                arrel.squashfs        ✘ NINGÚ no la comprova
-```
+[![Del firmware al nucli tot és signat; l'initrd, la línia d'ordres i la imatge, no](assets/images/cadena-secure-boot.svg){ width="800" loading=lazy }](assets/images/cadena-secure-boot.svg)
+
+??? note "El mateix esquema, amb tots els detalls"
+    ```text
+    UEFI (claus de Microsoft)
+     └─► snponly-shim.efi      signat per Microsoft          confia en la clau d'iPXE
+          └─► snponly.efi      signat per iPXE
+               ├─► shimx64.efi (Ubuntu)   signat per Microsoft   confia en la clau de Canonical
+               └─► vmlinuz                signat per Canonical   ✔
+                    initrd.img            ✘ NINGÚ no el comprova
+                    línia d'ordres        ✘ NINGÚ no la comprova
+                    arrel.squashfs        ✘ NINGÚ no la comprova
+    ```
 
 La línia del menú que fa possible el salt d'iPXE a Ubuntu és aquesta:
 

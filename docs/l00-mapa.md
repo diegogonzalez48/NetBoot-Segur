@@ -5,16 +5,7 @@
 
 ## Les quatre preguntes
 
-```text
- 1. QUI EM GUIA?          2. QUIN CARREGADOR?       3. D'ON SURT EL NUCLI?     4. ON VIU EL SISTEMA?
- microprogramari          (NBP)                     nucli + initrd             l'arrel (/)
- BIOS o UEFI              ──────────────►           ──────────────►            
- ─────────────►           PXELINUX                  TFTP                       tot a la RAM
- DHCP complet             GRUB                      HTTP / HTTPS               NFS
- ProxyDHCP                iPXE                                                 iSCSI / NBD
- (o res: HTTP Boot        UKI (no en cal cap)                                  disc local (instal·lar)
-  amb URL a mà)
-```
+[![Guia, carregador, nucli i sistema, amb les opcions de cada pas](assets/images/mapa-quatre-passos.svg){ width="800" loading=lazy }](assets/images/mapa-quatre-passos.svg)
 
 - **NBP** (*Network Bootstrap Program*) és el primer fitxer que baixa l'ordinador.
 - Els passos 1 i 2 depenen de si l'equip és **BIOS o UEFI**. Els passos 3 i 4, gairebé gens: un cop hi ha el nucli, tant és com ha arribat.
